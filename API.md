@@ -353,8 +353,6 @@
 | settlementAddress    | string?  | Адрес расчетов                                                          |
 | settlementPlace      | string?  | Место расчетов                                                          |
 
-> * - Параметр не обязателен если в настройках организации заполнено значение по умолчанию
-
 #### Пример запроса
 
 `POST -> /kktgate/api/Correction`
@@ -397,6 +395,125 @@
         "session: "d87dd67e-a04c-4149-9c14-b67b658d4ffa",
         "receipt_id": "cjkxnyco601lc0800uzmzt57n"
     }
+}
+````
+
+## CorrectionSync
+> Метод для формирование фискального чека коррекции в синхронном режиме. Метод возвращает данные чека после ответа от ОФД
+
+#### Параметры
+
+| Параметр        | Тип      | Описание                                              |
+| --------------- | -------- | ----------------------------------------------------- |
+| appId           | string!  | ID приложения (из договора)                           |
+| appSecret       | string!  | Пароль приложения (из договора)                       |
+| id              | string!  | Уникальный идентификатор заказа                       |
+| inn             | string!  | ИНН Организации                                       |
+| content         | object!  | Параметры чека коррекции                              |
+
+#### Content
+
+| Параметр             | Тип      | Описание                                                                |
+| -------------------- | -------- | ----------------------------------------------------------------------- |
+| type                 | number!  | Признак расчета (только приход либо расхд)                              |
+| correctionType       | number!  | Тип коррекции                                                           |
+| description          | string!  | Описание коррекции                                                      |
+| causeDocumentDate    | string!  | Дата совершения корректируемого расчета                                 |
+| causeDocumentNumber  | string!  | Номер корректируемого документа                                         |
+| taxationSystem       | number!  | Системы налогооблажения                                                 |
+| totalSum             | number!  | Сумма расчета, указанного в чеке (БСО)                                  |
+| cashSum              | number?  | Сумма по чеку наличными                                                 |
+| eCashSum             | number?  | Сумма по чеку электронными                                              |
+| prepaymentSum        | number?  | Сумма по чеку предоплатой (зачет аванса и (или) предыдущих платежей)    |
+| postpaymentSum       | number?  | Сумма по чеку постоплатой (кредит)                                      |
+| otherPaymentTypeSum  | number?  | Сумма по чеку встречным предоставлением                                 |
+| tax1Sum              | number?  | Сумма НДС чека по ставке 18%                                            |
+| tax2Sum              | number?  | Сумма НДС чека по ставке 10%                                            |
+| tax3Sum              | number?  | Сумма расчета по чеку с НДС по ставке 0%                                |
+| tax4Sum              | number?  | Сумма расчета по чеку без НДС                                           |
+| tax5Sum              | number?  | Сумма НДС чека по расч. ставке 18/118                                   |
+| tax6Sum              | number?  | Сумма НДС чека по расч. ставке 10/110                                   |
+| settlementAddress    | string?  | Адрес расчетов                                                          |
+| settlementPlace      | string?  | Место расчетов                                                          |
+
+> * - Параметр не обязателен если в настройках организации заполнено значение по умолчанию
+
+#### Пример запроса
+
+`POST -> /kktgate/api/CorrectionSync`
+````
+{
+  "appId": "ca53738c-c443-466e-9ff3-329ffb46bc65",
+  "appSecret": "0ktnzfeerwi",
+  "id": "fffffffff3",
+  "inn": "7725713770",
+  "content": {
+    "correctionType": 1,
+    "type": 1,
+    "description": "Не хочу но надо",
+    "causeDocumentDate": "2017-08-10T00:00:00",
+    "causeDocumentNumber": "ФЗ-54",
+    "totalSum": 17.25,
+    "cashSum": 1.23,
+    "eCashSum": 2.34,
+    "prepaymentSum": 5.67,
+    "postpaymentSum": 4.56,
+    "otherPaymentTypeSum": 3.45,
+    "tax1Sum": 1.34,
+    "tax2Sum": 2.34,
+    "tax3Sum": 3.34,
+    "tax4Sum": 4.34,
+    "tax5Sum": 5.34,
+    "tax6Sum": 6.34,
+    "taxationSystem": 1
+  }
+}
+````
+
+#### Пример ответа
+````
+{
+  "ok": true,
+  "code": 0,
+  "message": "OK",
+  "result": {
+    "id": "fffffffff4",
+    "deviceSN": "1400000000000052",
+    "deviceRN": "0000000400054952",
+    "fsNumber": "9999078900001341",
+    "ofdName": "ООО "Ярус" ("ОФД-Я")",
+    "ofdWebsite": "www.ofd-ya.ru",
+    "ofdinn": "7728699517",
+    "fnsWebsite": "www.nalog.ru",
+    "companyINN": "7725713770",
+    "companyName": "ООО "Кинопортал"",
+    "documentNumber": 166,
+    "shiftNumber": 8893,
+    "documentIndex": 9606,
+    "processedAt": "2018-12-21T13:52:00",
+    "content": {
+      "correctionType": 1,
+      "type": 1,
+      "description": "Не хочу но надо",
+      "causeDocumentDate": "2017-08-10T00:00:00",
+      "causeDocumentNumber": "ФЗ-54",
+      "totalSum": 17.25,
+      "cashSum": 1.23,
+      "eCashSum": 2.34,
+      "prepaymentSum": 5.67,
+      "postpaymentSum": 4.56,
+      "otherPaymentTypeSum": 3.45,
+      "tax1Sum": 1.34,
+      "tax2Sum": 2.34,
+      "tax3Sum": 3.34,
+      "tax4Sum": 4.34,
+      "tax5Sum": 5.34,
+      "tax6Sum": 6.34,
+      "taxationSystem": 1
+    },
+    "change": 0,
+    "fp": "998143741"
+  }
 }
 ````
 
