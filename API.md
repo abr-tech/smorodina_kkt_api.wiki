@@ -366,7 +366,7 @@
 {
   "appId": "ca53738c-c443-466e-9ff3-329ffb46bc65",
   "appSecret": "0ktnzfeerwi",
-  "id": "fffffffff3",
+  "id": "12345",
   "inn": "7725713770",
   "content": {
     "correctionType": 1,
@@ -442,8 +442,6 @@
 | settlementAddress    | string?  | Адрес расчетов                                                          |
 | settlementPlace      | string?  | Место расчетов                                                          |
 
-> * - Параметр не обязателен если в настройках организации заполнено значение по умолчанию
-
 #### Пример запроса
 
 `POST -> /kktgate/api/CorrectionSync`
@@ -451,7 +449,7 @@
 {
   "appId": "ca53738c-c443-466e-9ff3-329ffb46bc65",
   "appSecret": "0ktnzfeerwi",
-  "id": "fffffffff3",
+  "id": "12345",
   "inn": "7725713770",
   "content": {
     "correctionType": 1,
@@ -483,7 +481,7 @@
   "code": 0,
   "message": "OK",
   "result": {
-    "id": "fffffffff4",
+    "id": "12345",
     "deviceSN": "1400000000000052",
     "deviceRN": "0000000400054952",
     "fsNumber": "9999078900001341",
