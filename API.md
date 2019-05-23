@@ -191,8 +191,7 @@
     "code": 0,
     "message": "Added in queue",
     "result": {
-        "session: "d87dd67e-a04c-4149-9c14-b67b658d4ffa",
-        "receipt_id": "cjkxnyco601lc0800uzmzt57n"
+        "receipt_id": "12345"
     }
 }
 ````
