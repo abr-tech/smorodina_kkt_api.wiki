@@ -191,7 +191,7 @@
     "code": 0,
     "message": "Added in queue",
     "result": {
-        "receipt_id": "12345"
+        "id": "12345"
     }
 }
 ````
