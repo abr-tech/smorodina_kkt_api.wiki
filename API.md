@@ -544,10 +544,6 @@
     "message": "OK",
     "result": {
         "dt_create": "2018-08-17T13:10:18.410Z",
-        "notificationHistory": {
-            "id": "cjmm1j5bv01us0a97y5kn8pg6",
-            "status": "200"
-        },
         "receipt": {
             "id": "0133ce16b64ee4ae8e766d7b5b9d3f360d3d",
             "deviceSN": "1400000000000052",
