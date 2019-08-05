@@ -1,7 +1,7 @@
-[Методы](https://github.com/itrcz/smorodina_kkt_api/Методы)
+[Методы](./Методы)
 
-[Справочники](https://github.com/itrcz/smorodina_kkt_api/Справочники)
+[Справочники](./Справочники)
 
-[Нотификации](https://github.com/itrcz/smorodina_kkt_api/Нотификации)
+[Нотификации](./Нотификации)
 
-[Коды ответа](https://github.com/itrcz/smorodina_kkt_api/Коды-ответа)
+[Коды ответа](./Коды-ответа)
