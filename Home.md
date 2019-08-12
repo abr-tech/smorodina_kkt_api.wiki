@@ -16,7 +16,7 @@
 ## Адреса серверов
 `testflight` https://тестконнект.смородина.онлайн/kktgate/api/v2/
 
-`production` https://коннект.смородина.онлайн/kktgate/api/v1/
+`production` https://коннект.смородина.онлайн/kktgate/api/v2/
 
 ## Личный кабинет
 
